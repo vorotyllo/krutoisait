@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АИС "Успеваемость студентов"</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            padding: 10px 0;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-menu li a:hover, .nav-menu li a.active {
+            background-color: var(--secondary-color);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu li a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .sidebar-menu li a:hover, .sidebar-menu li a.active {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+        }
+        
+        .content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            min-height: 500px;
+        }
+        
+        .section-title {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light-color);
+            color: var(--primary-color);
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .card-title {
+            font-size: 16px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .card-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        table th, table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-color);
+        }
+        
+        table th {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+        
+        table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .grade {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .grade-excellent {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .grade-good {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .grade-satisfactory {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .grade-unsatisfactory {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .login-form {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .user-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .user-type-btn {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: var(--light-color);
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .user-type-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        .homework-item {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .homework-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .homework-meta {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .homework-description {
+            margin-bottom: 10px;
+        }
+        
+        .homework-deadline {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .portfolio-item {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Форма авторизации -->
+    <div id="loginPage" class="login-form">
+        <h2 style="text-align: center; margin-bottom: 30px;">Вход в систему</h2>
+        <div class="form-group">
+            <label for="loginUsername">Логин</label>
+            <input type="text" id="loginUsername" placeholder="Введите логин">
+        </div>
+        <div class="form-group">
+            <label for="loginPassword">Пароль</label>
+            <input type="password" id="loginPassword" placeholder="Введите пароль">
+        </div>
+        <div class="form-group">
+            <label for="loginRole">Роль</label>
+            <select id="loginRole">
+                <option value="student">Студент</option>
+                <option value="teacher">Преподаватель</option>
+                <option value="admin">Администратор</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" style="width: 100%;" id="loginBtn">Войти</button>
+        
+        <div style="margin-top: 20px; text-align: center;">
+            <p>Демо-аккаунты:</p>
+            <p><strong>Студент:</strong> логин: student, пароль: 123</p>
+            <p><strong>Преподаватель:</strong> логин: teacher, пароль: 123</p>
+            <p><strong>Администратор:</strong> логин: admin, пароль: 123</p>
+        </div>
+    </div>
+    
+    <!-- Основной интерфейс системы -->
+    <div id="mainApp" class="hidden">
+        <!-- Шапка сайта -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">АИС "Успеваемость студентов"</div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">СИ</div>
+                        <div>
+                            <div id="userName">Сергей Иванов</div>
+                            <div id="userRole">Студент</div>
+                        </div>
+                        <button class="btn btn-danger" id="logoutBtn">Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Навигация -->
+        <nav>
+            <div class="container">
+                <ul class="nav-menu" id="mainNav">
+                    <!-- Навигация будет заполнена через JavaScript -->
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- Основной контент -->
+        <div class="container">
+            <div class="main-content">
+                <!-- Боковая панель -->
+                <div class="sidebar">
+                    <ul class="sidebar-menu" id="sidebarNav">
+                        <!-- Боковая навигация будет заполнена через JavaScript -->
+                    </ul>
+                </div>
+                
+                <!-- Основной контент -->
+                <div class="content">
+                    <!-- Главная страница -->
+                    <div id="dashboard" class="page active">
+                        <h2 class="section-title">Обзор успеваемости</h2>
+                        
+                        <div class="dashboard-cards">
+                            <div class="card">
+                                <div class="card-title">Средний балл</div>
+                                <div class="card-value">4.2</div>
+                            </div>
+                            <div class="card">
+                                <div class="card-title">Количество предметов</div>
+                                <div class="card-value">8</div>
+                            </div>
+                            <div class="card">
+                                <div class="card-title">Пропущено занятий</div>
+                                <div class="card-value">3</div>
+                            </div>
+                            <div class="card">
+                                <div class="card-title">Зачетная книжка</div>
+                                <div class="card-value">15/20</div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="section-title">Текущие оценки</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Предмет</th>
+                                    <th>Преподаватель</th>
+                                    <th>Оценка</th>
+                                    <th>Дата</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradesTable">
+                                <!-- Данные будут заполнены через JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Страница студентов (для преподавателей и администраторов) -->
+                    <div id="students" class="page hidden">
+                        <h2 class="section-title">Студенты</h2>
+                        <div id="teacherStudentsActions" class="hidden">
+                            <button class="btn btn-primary" id="addStudentBtn">Добавить студента</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ФИО</th>
+                                    <th>Группа</th>
+                                    <th>Курс</th>
+                                    <th>Средний балл</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTable">
+                                <!-- Данные будут заполнены через JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Страница предметов -->
+                    <div id="subjects" class="page hidden">
+                        <h2 class="section-title">Предметы</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Название</th>
+                                    <th>Преподаватель</th>
+                                    <th>Часы</th>
+                                    <th>Форма контроля</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectsTable">
+                                <!-- Данные будут заполнены через JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Страница оценок -->
+                    <div id="grades" class="page hidden">
+                        <h2 class="section-title">Оценки</h2>
+                        <div id="teacherGradesActions" class="hidden">
+                            <button class="btn btn-primary" id="addGradeBtn">Добавить оценку</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Студент</th>
+                                    <th>Предмет</th>
+                                    <th>Оценка</th>
+                                    <th>Дата</th>
+                                    <th>Тип оценки</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allGradesTable">
+                                <!-- Данные будут заполнены через JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Страница отчетов -->
+                    <div id="reports" class="page hidden">
+                        <h2 class="section-title">Отчеты</h2>
+                        <div class="dashboard-cards">
+                            <div class="card">
+                                <div class="card-title">Отчет по успеваемости</div>
+                                <div class="card-value">Скачать PDF</div>
+                            </div>
+                            <div class="card">
+                                <div class="card-title">Статистика группы</div>
+                                <div class="card-value">Просмотреть</div>
+                            </div>
+                            <div class="card">
+                                <div class="card-title">Академическая задолженность</div>
+                                <div class="card-value">Сформировать</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Страница "Мои оценки" -->
+                    <div id="my-grades" class="page hidden">
+                        <h2 class="section-title">Мои оценки</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Предмет</th>
+                                    <th>Преподаватель</th>
+                                    <th>Оценки</th>
+                                    <th>Средний балл</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myGradesTable">
+                                <!-- Данные будут заполнены через JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Страница расписания -->
+                    <div id="schedule" class="page hidden">
+                        <h2 class="section-title">Расписание</h2>
+                        <div id="scheduleContent">
+                            <!-- Расписание будет заполнено через JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Страница домашних заданий -->
+                    <div id="homework" class="page hidden">
+                        <h2 class="section-title">Домашние задания</h2>
+                        <div id="teacherHomeworkActions" class="hidden">
+                            <button class="btn btn-primary" id="addHomeworkBtn">Добавить задание</button>
+                        </div>
+                        <div id="homeworkList">
+                            <!-- Домашние задания будут заполнены через JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Страница ведомостей -->
+                    <div id="statements" class="page hidden">
+                        <h2 class="section-title">Ведомости</h2>
+                        <div id="teacherStatementsActions" class="hidden">
+                            <button class="btn btn-primary" id="addStatementBtn">Создать ведомость</button>
+                        </div>
+                        <div id="statementsList">
+                            <!-- Ведомости будут заполнены через JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Страница портфолио -->
+                    <div id="portfolio" class="page hidden">
+                        <h2 class="section-title">Портфолио</h2>
+                        <div id="portfolioList">
+                            <!-- Портфолио будет заполнено через JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Страница управления пользователями (для администраторов) -->
+                    <div id="user-management" class="page hidden">
+                        <h2 class="section-title">Управление пользователями</h2>
+                        <button class="btn btn-primary" id="addUserBtn">Добавить пользователя</button>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ФИО</th>
+                                    <th>Роль</th>
+                                    <th>Логин</th>
+                                    <th>Группа/Кафедра</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                <!-- Данные будут заполнены через JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Подвал -->
+        <footer>
+            <div class="container">
+                <p>© 2023 Автоматизированная информационная система "Успеваемость студентов"</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для добавления оценки -->
+    <div id="addGradeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Добавление оценки</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="gradeStudent">Студент</label>
+                <select id="gradeStudent">
+                    <!-- Список студентов будет заполнен через JavaScript -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="gradeSubject">Предмет</label>
+                <select id="gradeSubject">
+                    <!-- Список предметов будет заполнен через JavaScript -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="gradeValue">Оценка</label>
+                <select id="gradeValue">
+                    <option value="5">5 (Отлично)</option>
+                    <option value="4">4 (Хорошо)</option>
+                    <option value="3">3 (Удовлетворительно)</option>
+                    <option value="2">2 (Неудовлетворительно)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="gradeDate">Дата</label>
+                <input type="date" id="gradeDate">
+            </div>
+            <div class="form-group">
+                <label for="gradeType">Тип оценки</label>
+                <select id="gradeType">
+                    <option value="Экзамен">Экзамен</option>
+                    <option value="Зачет">Зачет</option>
+                    <option value="Курсовая">Курсовая работа</option>
+                    <option value="Лабораторная">Лабораторная работа</option>
+                    <option value="Тест">Тест</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="saveGradeBtn">Сохранить</button>
+                <button class="btn btn-danger" id="cancelGradeBtn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления домашнего задания -->
+    <div id="addHomeworkModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Добавление домашнего задания</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="homeworkSubject">Предмет</label>
+                <select id="homeworkSubject">
+                    <!-- Список предметов будет заполнен через JavaScript -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="homeworkGroup">Группа</label>
+                <select id="homeworkGroup">
+                    <!-- Список групп будет заполнен через JavaScript -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="homeworkTitle">Название задания</label>
+                <input type="text" id="homeworkTitle" placeholder="Введите название задания">
+            </div>
+            <div class="form-group">
+                <label for="homeworkDescription">Описание задания</label>
+                <textarea id="homeworkDescription" rows="4" placeholder="Введите описание задания" style="width: 100%; padding: 10px 15px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="homeworkDeadline">Срок сдачи</label>
+                <input type="date" id="homeworkDeadline">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="saveHomeworkBtn">Сохранить</button>
+                <button class="btn btn-danger" id="cancelHomeworkBtn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления пользователя -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Добавление пользователя</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="userRoleSelect">Роль</label>
+                <select id="userRoleSelect">
+                    <option value="student">Студент</option>
+                    <option value="teacher">Преподаватель</option>
+                    <option value="admin">Администратор</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="userFullName">ФИО</label>
+                <input type="text" id="userFullName" placeholder="Введите ФИО">
+            </div>
+            <div class="form-group">
+                <label for="userLogin">Логин</label>
+                <input type="text" id="userLogin" placeholder="Введите логин">
+            </div>
+            <div class="form-group">
+                <label for="userPassword">Пароль</label>
+                <input type="password" id="userPassword" placeholder="Введите пароль">
+            </div>
+            <div class="form-group" id="userGroupField">
+                <label for="userGroup">Группа</label>
+                <select id="userGroup">
+                    <!-- Список групп будет заполнен через JavaScript -->
+                </select>
+            </div>
+            <div class="form-group" id="userDepartmentField" style="display: none;">
+                <label for="userDepartment">Кафедра</label>
+                <input type="text" id="userDepartment" placeholder="Введите название кафедры">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="saveUserBtn">Сохранить</button>
+                <button class="btn btn-danger" id="cancelUserBtn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // База данных в формате JSON
+        const database = {
+            users: [
+                { id: 1, name: "Сергей Иванов", role: "student", login: "student", password: "123", group: "ИС-21", course: 2, avatar: "СИ" },
+                { id: 2, name: "Анна Петрова", role: "student", login: "student2", password: "123", group: "ИС-21", course: 2, avatar: "АП" },
+                { id: 3, name: "Дмитрий Сидоров", role: "student", login: "student3", password: "123", group: "ИС-21", course: 2, avatar: "ДС" },
+                { id: 4, name: "Ольга Козлова", role: "teacher", login: "teacher", password: "123", department: "Информатика", avatar: "ОК" },
+                { id: 5, name: "Иван Николаев", role: "teacher", login: "teacher2", password: "123", department: "Математика", avatar: "ИН" },
+                { id: 6, name: "Администратор Системы", role: "admin", login: "admin", password: "123", avatar: "АС" }
+            ],
+            subjects: [
+                { id: 1, name: "Программирование", teacher: "Ольга Козлова", hours: 120, control: "Экзамен" },
+                { id: 2, name: "Математика", teacher: "Иван Николаев", hours: 90, control: "Зачет" },
+                { id: 3, name: "Базы данных", teacher: "Ольга Козлова", hours: 80, control: "Экзамен" },
+                { id: 4, name: "Веб-разработка", teacher: "Ольга Козлова", hours: 100, control: "Курсовая" }
+            ],
+            grades: [
+                { id: 1, studentId: 1, subjectId: 1, grade: 5, date: "2023-10-15", type: "Экзамен" },
+                { id: 2, studentId: 1, subjectId: 2, grade: 4, date: "2023-10-20", type: "Зачет" },
+                { id: 3, studentId: 1, subjectId: 3, grade: 5, date: "2023-11-05", type: "Лабораторная" },
+                { id: 4, studentId: 2, subjectId: 1, grade: 4, date: "2023-10-15", type: "Экзамен" },
+                { id: 5, studentId: 2, subjectId: 2, grade: 3, date: "2023-10-20", type: "Зачет" },
+                { id: 6, studentId: 3, subjectId: 1, grade: 5, date: "2023-10-15", type: "Экзамен" },
+                { id: 7, studentId: 3, subjectId: 3, grade: 4, date: "2023-11-05", type: "Лабораторная" }
+            ],
+            groups: [
+                { id: 1, name: "ИС-21", course: 2, faculty: "Информационные системы" },
+                { id: 2, name: "ПИ-22", course: 1, faculty: "Программная инженерия" }
+            ],
+            homework: [
+                { id: 1, subjectId: 1, groupId: 1, title: "Лабораторная работа №1", description: "Реализовать алгоритм сортировки пузырьком на языке Python", deadline: "2023-11-20", teacher: "Ольга Козлова" },
+                { id: 2, subjectId: 2, groupId: 1, title: "Решение дифференциальных уравнений", description: "Решить заданное дифференциальное уравнение методом Эйлера", deadline: "2023-11-25", teacher: "Иван Николаев" },
+                { id: 3, subjectId: 3, groupId: 1, title: "Проектирование базы данных", description: "Спроектировать схему базы данных для интернет-магазина", deadline: "2023-12-05", teacher: "Ольга Козлова" }
+            ],
+            schedule: [
+                { day: "Понедельник", lessons: [
+                    { time: "9:00-10:30", subject: "Программирование", teacher: "Ольга Козлова", room: "А-101" },
+                    { time: "10:40-12:10", subject: "Математика", teacher: "Иван Николаев", room: "Б-205" },
+                    { time: "13:00-14:30", subject: "Базы данных", teacher: "Ольга Козлова", room: "А-101" }
+                ]},
+                { day: "Вторник", lessons: [
+                    { time: "9:00-10:30", subject: "Веб-разработка", teacher: "Ольга Козлова", room: "А-102" },
+                    { time: "10:40-12:10", subject: "Программирование", teacher: "Ольга Козлова", room: "А-101" }
+                ]},
+                { day: "Среда", lessons: [
+                    { time: "9:00-10:30", subject: "Математика", teacher: "Иван Николаев", room: "Б-205" },
+                    { time: "10:40-12:10", subject: "Базы данных", teacher: "Ольга Козлова", room: "А-101" }
+                ]},
+                { day: "Четверг", lessons: [
+                    { time: "9:00-10:30", subject: "Веб-разработка", teacher: "Ольга Козлова", room: "А-102" }
+                ]},
+                { day: "Пятница", lessons: [
+                    { time: "9:00-10:30", subject: "Программирование", teacher: "Ольга Козлова", room: "А-101" },
+                    { time: "10:40-12:10", subject: "Математика", teacher: "Иван Николаев", room: "Б-205" }
+                ]}
+            ],
+            portfolio: [
+                { id: 1, studentId: 1, title: "Курсовой проект по программированию", description: "Разработка системы управления библиотекой", date: "2023-05-15", file: "project_library.zip" },
+                { id: 2, studentId: 1, title: "Исследование алгоритмов сортировки", description: "Сравнительный анализ эффективности алгоритмов сортировки", date: "2023-06-10", file: "sorting_algorithms.pdf" },
+                { id: 3, studentId: 1, title: "Веб-приложение для учета финансов", description: "Full-stack приложение на React и Node.js", date: "2023-09-20", file: "finance_app.zip" }
+            ],
+            statements: [
+                { id: 1, subjectId: 1, groupId: 1, date: "2023-12-20", type: "Экзамен", teacher: "Ольга Козлова" },
+                { id: 2, subjectId: 2, groupId: 1, date: "2023-12-25", type: "Зачет", teacher: "Иван Николаев" }
+            ]
+        };
+
+        // Текущий пользователь
+        let currentUser = null;
+
+        // Функция для отображения оценок на главной странице
+        function displayGrades() {
+            const gradesTable = document.getElementById('gradesTable');
+            gradesTable.innerHTML = '';
+            
+            // Фильтруем оценки для текущего студента
+            const studentGrades = database.grades.filter(grade => grade.studentId === currentUser.id);
+            
+            studentGrades.forEach(grade => {
+                const subject = database.subjects.find(sub => sub.id === grade.subjectId);
+                const row = document.createElement('tr');
+                
+                let gradeClass = '';
+                if (grade.grade === 5) gradeClass = 'grade-excellent';
+                else if (grade.grade === 4) gradeClass = 'grade-good';
+                else if (grade.grade === 3) gradeClass = 'grade-satisfactory';
+                else gradeClass = 'grade-unsatisfactory';
+                
+                row.innerHTML = `
+                    <td>${subject.name}</td>
+                    <td>${subject.teacher}</td>
+                    <td><span class="grade ${gradeClass}">${grade.grade}</span></td>
+                    <td>${grade.date}</td>
+                `;
+                
+                gradesTable.appendChild(row);
+            });
+        }
+
+        // Функция для отображения списка студентов
+        function displayStudents() {
+            const studentsTable = document.getElementById('studentsTable');
+            studentsTable.innerHTML = '';
+            
+            const students = database.users.filter(user => user.role === 'student');
+            
+            students.forEach(student => {
+                // Рассчитываем средний балл для студента
+                const studentGrades = database.grades.filter(grade => grade.studentId === student.id);
+                const averageGrade = studentGrades.length > 0 
+                    ? (studentGrades.reduce((sum, grade) => sum + grade.grade, 0) / studentGrades.length).toFixed(2)
+                    : 'Нет оценок';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.group}</td>
+                    <td>${student.course}</td>
+                    <td>${averageGrade}</td>
+                    <td>
+                        <button class="btn btn-primary">Просмотр</button>
+                        ${currentUser.role !== 'student' ? '<button class="btn btn-warning">Редактировать</button>' : ''}
+                    </td>
+                `;
+                
+                studentsTable.appendChild(row);
+            });
+        }
+
+        // Функция для отображения списка предметов
+        function displaySubjects() {
+            const subjectsTable = document.getElementById('subjectsTable');
+            subjectsTable.innerHTML = '';
+            
+            database.subjects.forEach(subject => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${subject.name}</td>
+                    <td>${subject.teacher}</td>
+                    <td>${subject.hours}</td>
+                    <td>${subject.control}</td>
+                    <td>
+                        <button class="btn btn-primary">Просмотр</button>
+                        ${currentUser.role !== 'student' ? '<button class="btn btn-warning">Редактировать</button>' : ''}
+                    </td>
+                `;
+                
+                subjectsTable.appendChild(row);
+            });
+        }
+
+        // Функция для отображения всех оценок
+        function displayAllGrades() {
+            const allGradesTable = document.getElementById('allGradesTable');
+            allGradesTable.innerHTML = '';
+            
+            database.grades.forEach(grade => {
+                const student = database.users.find(user => user.id === grade.studentId);
+                const subject = database.subjects.find(sub => sub.id === grade.subjectId);
+                
+                let gradeClass = '';
+                if (grade.grade === 5) gradeClass = 'grade-excellent';
+                else if (grade.grade === 4) gradeClass = 'grade-good';
+                else if (grade.grade === 3) gradeClass = 'grade-satisfactory';
+                else gradeClass = 'grade-unsatisfactory';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${subject.name}</td>
+                    <td><span class="grade ${gradeClass}">${grade.grade}</span></td>
+                    <td>${grade.date}</td>
+                    <td>${grade.type}</td>
+                    <td>
+                        ${currentUser.role !== 'student' ? `
+                            <button class="btn btn-warning">Изменить</button>
+                            <button class="btn btn-danger">Удалить</button>
+                        ` : ''}
+                    </td>
+                `;
+                
+                allGradesTable.appendChild(row);
+            });
+        }
+
+        // Функция для отображения "Мои оценки"
+        function displayMyGrades() {
+            const myGradesTable = document.getElementById('myGradesTable');
+            myGradesTable.innerHTML = '';
+            
+            // Для демонстрации используем студента с ID=1
+            const studentId = currentUser.id;
+            
+            // Группируем оценки по предметам
+            const gradesBySubject = {};
+            
+            database.grades
+                .filter(grade => grade.studentId === studentId)
+                .forEach(grade => {
+                    if (!gradesBySubject[grade.subjectId]) {
+                        gradesBySubject[grade.subjectId] = [];
+                    }
+                    gradesBySubject[grade.subjectId].push(grade);
+                });
+            
+            // Создаем строки для таблицы
+            Object.keys(gradesBySubject).forEach(subjectId => {
+                const subject = database.subjects.find(sub => sub.id === parseInt(subjectId));
+                const grades = gradesBySubject[subjectId];
+                const averageGrade = (grades.reduce((sum, grade) => sum + grade.grade, 0) / grades.length).toFixed(2);
+                
+                const gradesList = grades.map(grade => {
+                    let gradeClass = '';
+                    if (grade.grade === 5) gradeClass = 'grade-excellent';
+                    else if (grade.grade === 4) gradeClass = 'grade-good';
+                    else if (grade.grade === 3) gradeClass = 'grade-satisfactory';
+                    else gradeClass = 'grade-unsatisfactory';
+                    
+                    return `<span class="grade ${gradeClass}">${grade.grade}</span>`;
+                }).join(' ');
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${subject.name}</td>
+                    <td>${subject.teacher}</td>
+                    <td>${gradesList}</td>
+                    <td>${averageGrade}</td>
+                `;
+                
+                myGradesTable.appendChild(row);
+            });
+        }
+
+        // Функция для отображения расписания
+        function displaySchedule() {
+            const scheduleContent = document.getElementById('scheduleContent');
+            scheduleContent.innerHTML = '';
+            
+            database.schedule.forEach(daySchedule => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'card';
+                dayElement.innerHTML = `<div class="card-title">${daySchedule.day}</div>`;
+                
+                const lessonsList = document.createElement('ul');
+                lessonsList.style.paddingLeft = '20px';
+                
+                daySchedule.lessons.forEach(lesson => {
+                    const lessonItem = document.createElement('li');
+                    lessonItem.style.marginBottom = '10px';
+                    lessonItem.innerHTML = `
+                        <strong>${lesson.time}</strong> - ${lesson.subject}<br>
+                        Преподаватель: ${lesson.teacher} | Аудитория: ${lesson.room}
+                    `;
+                    lessonsList.appendChild(lessonItem);
+                });
+                
+                dayElement.appendChild(lessonsList);
+                scheduleContent.appendChild(dayElement);
+            });
+        }
+
+        // Функция для отображения домашних заданий
+        function displayHomework() {
+            const homeworkList = document.getElementById('homeworkList');
+            homeworkList.innerHTML = '';
+            
+            // Для студентов показываем задания их группы
+            // Для преподавателей показываем все задания
+            let homeworkToShow = [];
+            
+            if (currentUser.role === 'student') {
+                homeworkToShow = database.homework.filter(hw => hw.groupId === 1); // Предполагаем, что студент в группе 1
+            } else {
+                homeworkToShow = database.homework;
+            }
+            
+            homeworkToShow.forEach(hw => {
+                const subject = database.subjects.find(sub => sub.id === hw.subjectId);
+                const group = database.groups.find(gr => gr.id === hw.groupId);
+                
+                const homeworkItem = document.createElement('div');
+                homeworkItem.className = 'homework-item';
+                homeworkItem.innerHTML = `
+                    <div class="homework-title">${hw.title}</div>
+                    <div class="homework-meta">${subject.name} | ${group.name} | Преподаватель: ${hw.teacher}</div>
+                    <div class="homework-description">${hw.description}</div>
+                    <div class="homework-deadline">Срок сдачи: ${hw.deadline}</div>
+                `;
+                
+                homeworkList.appendChild(homeworkItem);
+            });
+        }
+
+        // Функция для отображения портфолио
+        function displayPortfolio() {
+            const portfolioList = document.getElementById('portfolioList');
+            portfolioList.innerHTML = '';
+            
+            const studentPortfolio = database.portfolio.filter(item => item.studentId === currentUser.id);
+            
+            studentPortfolio.forEach(item => {
+                const portfolioItem = document.createElement('div');
+                portfolioItem.className = 'portfolio-item';
+                portfolioItem.innerHTML = `
+                    <div style="font-weight: bold; margin-bottom: 5px;">${item.title}</div>
+                    <div style="margin-bottom: 10px;">${item.description}</div>
+                    <div style="font-size: 14px; color: #666;">
+                        Дата добавления: ${item.date} | 
+                        <a href="#" style="color: var(--secondary-color);">Скачать файл</a>
+                    </div>
+                `;
+                
+                portfolioList.appendChild(portfolioItem);
+            });
+        }
+
+        // Функция для отображения ведомостей
+        function displayStatements() {
+            const statementsList = document.getElementById('statementsList');
+            statementsList.innerHTML = '';
+            
+            database.statements.forEach(statement => {
+                const subject = database.subjects.find(sub => sub.id === statement.subjectId);
+                const group = database.groups.find(gr => gr.id === statement.groupId);
+                
+                const statementItem = document.createElement('div');
+                statementItem.className = 'card';
+                statementItem.innerHTML = `
+                    <div class="card-title">${subject.name} - ${statement.type}</div>
+                    <div>Группа: ${group.name}</div>
+                    <div>Дата: ${statement.date}</div>
+                    <div>Преподаватель: ${statement.teacher}</div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-primary">Просмотреть</button>
+                        <button class="btn btn-success">Скачать</button>
+                    </div>
+                `;
+                
+                statementsList.appendChild(statementItem);
+            });
+        }
+
+        // Функция для отображения пользователей (для администратора)
+        function displayUsers() {
+            const usersTable = document.getElementById('usersTable');
+            usersTable.innerHTML = '';
+            
+            database.users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.role === 'student' ? 'Студент' : user.role === 'teacher' ? 'Преподаватель' : 'Администратор'}</td>
+                    <td>${user.login}</td>
+                    <td>${user.group || user.department || '-'}</td>
+                    <td>
+                        <button class="btn btn-warning">Редактировать</button>
+                        <button class="btn btn-danger">Удалить</button>
+                    </td>
+                `;
+                
+                usersTable.appendChild(row);
+            });
+        }
+
+        // Функция для переключения между страницами
+        function switchPage(pageId) {
+            // Скрываем все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Показываем выбранную страницу
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            // Обновляем активные ссылки в навигации
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Устанавливаем активную ссылку в навигации
+            const navLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+            if (navLink) {
+                navLink.classList.add('active');
+            }
+            
+            // Устанавливаем активную ссылку в боковой панели
+            const sidebarLink = document.querySelector(`.sidebar-link[data-page="${pageId}"]`);
+            if (sidebarLink) {
+                sidebarLink.classList.add('active');
+            }
+            
+            // Загружаем данные для страницы
+            if (pageId === 'dashboard') {
+                displayGrades();
+            } else if (pageId === 'students') {
+                displayStudents();
+            } else if (pageId === 'subjects') {
+                displaySubjects();
+            } else if (pageId === 'grades') {
+                displayAllGrades();
+            } else if (pageId === 'my-grades') {
+                displayMyGrades();
+            } else if (pageId === 'schedule') {
+                displaySchedule();
+            } else if (pageId === 'homework') {
+                displayHomework();
+            } else if (pageId === 'portfolio') {
+                displayPortfolio();
+            } else if (pageId === 'statements') {
+                displayStatements();
+            } else if (pageId === 'user-management') {
+                displayUsers();
+            }
+        }
+
+        // Функция для создания навигации в зависимости от роли
+        function createNavigation() {
+            const mainNav = document.getElementById('mainNav');
+            const sidebarNav = document.getElementById('sidebarNav');
+            
+            // Очищаем существующую навигацию
+            mainNav.innerHTML = '';
+            sidebarNav.innerHTML = '';
+            
+            // Общая навигация для всех ролей
+            const commonNavItems = [
+                { id: 'dashboard', title: 'Главная' },
+                { id: 'subjects', title: 'Предметы' }
+            ];
+            
+            // Навигация для студентов
+            const studentNavItems = [
+                { id: 'my-grades', title: 'Мои оценки' },
+                { id: 'schedule', title: 'Расписание' },
+                { id: 'homework', title: 'Домашние задания' },
+                { id: 'statements', title: 'Ведомости' },
+                { id: 'portfolio', title: 'Портфолио' }
+            ];
+            
+            // Навигация для преподавателей и администраторов
+            const teacherNavItems = [
+                { id: 'students', title: 'Студенты' },
+                { id: 'grades', title: 'Оценки' },
+                { id: 'homework', title: 'Домашние задания' },
+                { id: 'statements', title: 'Ведомости' },
+                { id: 'reports', title: 'Отчеты' }
+            ];
+            
+            // Навигация только для администраторов
+            const adminNavItems = [
+                { id: 'user-management', title: 'Пользователи' }
+            ];
+            
+            // Собираем навигацию в зависимости от роли
+            let mainNavItems = [...commonNavItems];
+            let sidebarNavItems = [...commonNavItems];
+            
+            if (currentUser.role === 'student') {
+                mainNavItems = mainNavItems.concat(studentNavItems);
+                sidebarNavItems = sidebarNavItems.concat(studentNavItems);
+            } else if (currentUser.role === 'teacher') {
+                mainNavItems = mainNavItems.concat(teacherNavItems);
+                sidebarNavItems = sidebarNavItems.concat(teacherNavItems);
+            } else if (currentUser.role === 'admin') {
+                mainNavItems = mainNavItems.concat(teacherNavItems).concat(adminNavItems);
+                sidebarNavItems = sidebarNavItems.concat(teacherNavItems).concat(adminNavItems);
+            }
+            
+            // Создаем элементы навигации
+            mainNavItems.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="#" class="nav-link" data-page="${item.id}">${item.title}</a>`;
+                mainNav.appendChild(li);
+            });
+            
+            sidebarNavItems.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="#" class="sidebar-link" data-page="${item.id}">${item.title}</a>`;
+                sidebarNav.appendChild(li);
+            });
+            
+            // Показываем/скрываем элементы управления в зависимости от роли
+            if (currentUser.role !== 'student') {
+                document.getElementById('teacherStudentsActions').classList.remove('hidden');
+                document.getElementById('teacherGradesActions').classList.remove('hidden');
+                document.getElementById('teacherHomeworkActions').classList.remove('hidden');
+                document.getElementById('teacherStatementsActions').classList.remove('hidden');
+            }
+        }
+
+        // Функция для заполнения выпадающих списков в модальных окнах
+        function populateModalSelects() {
+            // Заполняем список студентов для добавления оценки
+            const gradeStudentSelect = document.getElementById('gradeStudent');
+            gradeStudentSelect.innerHTML = '';
+            
+            const students = database.users.filter(user => user.role === 'student');
+            students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.id;
+                option.textContent = student.name;
+                gradeStudentSelect.appendChild(option);
+            });
+            
+            // Заполняем список предметов для добавления оценки
+            const gradeSubjectSelect = document.getElementById('gradeSubject');
+            gradeSubjectSelect.innerHTML = '';
+            
+            database.subjects.forEach(subject => {
+                const option = document.createElement('option');
+                option.value = subject.id;
+                option.textContent = subject.name;
+                gradeSubjectSelect.appendChild(option);
+            });
+            
+            // Заполняем список предметов для домашнего задания
+            const homeworkSubjectSelect = document.getElementById('homeworkSubject');
+            homeworkSubjectSelect.innerHTML = '';
+            
+            database.subjects.forEach(subject => {
+                const option = document.createElement('option');
+                option.value = subject.id;
+                option.textContent = subject.name;
+                homeworkSubjectSelect.appendChild(option);
+            });
+            
+            // Заполняем список групп для домашнего задания
+            const homeworkGroupSelect = document.getElementById('homeworkGroup');
+            homeworkGroupSelect.innerHTML = '';
+            
+            database.groups.forEach(group => {
+                const option = document.createElement('option');
+                option.value = group.id;
+                option.textContent = group.name;
+                homeworkGroupSelect.appendChild(option);
+            });
+            
+            // Заполняем список групп для добавления пользователя
+            const userGroupSelect = document.getElementById('userGroup');
+            userGroupSelect.innerHTML = '';
+            
+            database.groups.forEach(group => {
+                const option = document.createElement('option');
+                option.value = group.id;
+                option.textContent = group.name;
+                userGroupSelect.appendChild(option);
+            });
+        }
+
+        // Функция для открытия модального окна
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        // Функция для закрытия модального окна
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Функция для авторизации пользователя
+        function login(username, password, role) {
+            const user = database.users.find(u => 
+                u.login === username && u.password === password && u.role === role
+            );
+            
+            if (user) {
+                currentUser = user;
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                
+                // Обновляем информацию о пользователе
+                document.getElementById('userName').textContent = user.name;
+                document.getElementById('userRole').textContent = 
+                    user.role === 'student' ? 'Студент' : 
+                    user.role === 'teacher' ? 'Преподаватель' : 'Администратор';
+                document.getElementById('userAvatar').textContent = user.avatar;
+                
+                // Создаем навигацию в зависимости от роли
+                createNavigation();
+                
+                // Заполняем выпадающие списки в модальных окнах
+                populateModalSelects();
+                
+                // Показываем главную страницу
+                switchPage('dashboard');
+                
+                return true;
+            }
+            
+            return false;
+        }
+
+        // Функция для выхода из системы
+        function logout() {
+            currentUser = null;
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            
+            // Очищаем поля формы
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginRole').value = 'student';
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Обработчик для кнопки входа
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                const role = document.getElementById('loginRole').value;
+                
+                if (!username || !password) {
+                    alert('Пожалуйста, заполните все поля');
+                    return;
+                }
+                
+                if (!login(username, password, role)) {
+                    alert('Неверный логин, пароль или роль');
+                }
+            });
+            
+            // Обработчик для кнопки выхода
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            
+            // Обработчики для модальных окон
+            document.querySelectorAll('.close-modal').forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    closeModal(modal.id);
+                });
+            });
+            
+            // Обработчик для кнопки добавления оценки
+            document.getElementById('addGradeBtn').addEventListener('click', function() {
+                openModal('addGradeModal');
+            });
+            
+            // Обработчик для кнопки отмены добавления оценки
+            document.getElementById('cancelGradeBtn').addEventListener('click', function() {
+                closeModal('addGradeModal');
+            });
+            
+            // Обработчик для кнопки сохранения оценки
+            document.getElementById('saveGradeBtn').addEventListener('click', function() {
+                // Здесь должна быть логика сохранения оценки в базу данных
+                alert('Оценка успешно добавлена!');
+                closeModal('addGradeModal');
+                displayAllGrades(); // Обновляем таблицу оценок
+            });
+            
+            // Обработчик для кнопки добавления домашнего задания
+            document.getElementById('addHomeworkBtn').addEventListener('click', function() {
+                openModal('addHomeworkModal');
+            });
+            
+            // Обработчик для кнопки отмены добавления домашнего задания
+            document.getElementById('cancelHomeworkBtn').addEventListener('click', function() {
+                closeModal('addHomeworkModal');
+            });
+            
+            // Обработчик для кнопки сохранения домашнего задания
+            document.getElementById('saveHomeworkBtn').addEventListener('click', function() {
+                // Здесь должна быть логика сохранения домашнего задания в базу данных
+                alert('Домашнее задание успешно добавлено!');
+                closeModal('addHomeworkModal');
+                displayHomework(); // Обновляем список домашних заданий
+            });
+            
+            // Обработчик для кнопки добавления пользователя
+            document.getElementById('addUserBtn').addEventListener('click', function() {
+                openModal('addUserModal');
+            });
+            
+            // Обработчик для кнопки отмены добавления пользователя
+            document.getElementById('cancelUserBtn').addEventListener('click', function() {
+                closeModal('addUserModal');
+            });
+            
+            // Обработчик для кнопки сохранения пользователя
+            document.getElementById('saveUserBtn').addEventListener('click', function() {
+                // Здесь должна быть логика сохранения пользователя в базу данных
+                alert('Пользователь успешно добавлен!');
+                closeModal('addUserModal');
+                displayUsers(); // Обновляем таблицу пользователей
+            });
+            
+            // Обработчик для изменения роли при добавлении пользователя
+            document.getElementById('userRoleSelect').addEventListener('change', function() {
+                const role = this.value;
+                const groupField = document.getElementById('userGroupField');
+                const departmentField = document.getElementById('userDepartmentField');
+                
+                if (role === 'student') {
+                    groupField.style.display = 'block';
+                    departmentField.style.display = 'none';
+                } else {
+                    groupField.style.display = 'none';
+                    departmentField.style.display = 'block';
+                }
+            });
+            
+            // Обработчики для навигационных ссылок (делегирование событий)
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('nav-link') || e.target.classList.contains('sidebar-link')) {
+                    e.preventDefault();
+                    const pageId = e.target.getAttribute('data-page');
+                    switchPage(pageId);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
